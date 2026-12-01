@@ -289,10 +289,13 @@
       track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     }
     update();
+  }
 
-    /* ---------- лайтбокс ---------- */
+  /* ---------- лайтбокс галереи ---------- */
+  const gal = $('[data-gallery]');
+  if (gal) {
     const lb = $('#lb');
-    const items = $$('[data-lb]', track);
+    const items = $$('[data-lb]', gal);
     const img = $('.lb__img', lb);
     const cap = $('.lb__cap', lb);
     let li = 0; let opener = null;
@@ -437,7 +440,6 @@
     $$('[data-zone]').forEach((a) => a.addEventListener('click', () => {
       const r = form.querySelector(`input[name="zone"][value="${a.dataset.zone}"]`);
       if (r) r.checked = true;
-      if (a.dataset.zone === 'vip-big' && +guests.value < 5) guests.value = '6';
       if (done && !done.hidden) { done.hidden = true; form.hidden = false; }
     }));
 
@@ -445,7 +447,7 @@
       const el = form.querySelector(`[data-err="${key}"]`);
       if (el) { el.textContent = msg || ''; el.parentElement.classList.toggle('is-err', !!msg); }
     };
-    const zoneNames = { hall: 'Основной зал', 'vip-small': 'Малая VIP-room', 'vip-big': 'Большая VIP-room' };
+    const zoneNames = { hall: 'Общий зал', vip: 'VIP-комната' };
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       let ok = true; let firstBad = null;
@@ -455,8 +457,6 @@
       if (!time.value) fail('time', 'Выберите время', time);
       const zone = form.querySelector('input[name="zone"]:checked').value;
       const g = +guests.value;
-      if (zone === 'vip-small' && g > 5) fail('guests', 'Малая VIP-room — до 5 гостей. Выберите большую комнату или зал', guests);
-      if (zone === 'vip-big' && g > 8) fail('guests', 'Большая VIP-room — до 8 гостей. Для большой компании — зал', guests);
       if (name.value.trim().length < 2) fail('name', 'Укажите имя', name);
       if (phone.value.replace(/\D/g, '').length !== 11) fail('phone', 'Номер в формате +7 (900) 123-45-67', phone);
       if (!ok) { firstBad.focus(); return; }

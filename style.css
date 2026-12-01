@@ -605,3 +605,47 @@ body { padding-bottom: 76px; }
   .js .rv { opacity: 1; transform: none; }
   .glint { display: none; }
 }
+
+/* ---------- галерея интерьера (асимметрия) ---------- */
+.gal { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gal__item { position: relative; margin: 0; min-width: 0; }
+.gal__item button { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: var(--bg-2); border-radius: 3px; overflow: hidden; position: relative; cursor: zoom-in; aspect-ratio: 3 / 4; }
+.gal__item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.4s var(--ease); -webkit-user-drag: none; user-select: none; }
+.gal__item button::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(216,185,124,.14); background: linear-gradient(180deg, transparent 60%, rgba(6,5,9,.55)); pointer-events: none; }
+.gal__item--main { grid-column: 1 / -1; }
+.gal__item--main button { aspect-ratio: 4 / 5; }
+.gal__item--c { grid-column: 1 / -1; }
+.gal__item--c button { aspect-ratio: 16 / 10; }
+.gal__item figcaption { position: absolute; left: 14px; bottom: 12px; z-index: 2; pointer-events: none; }
+.gal__item figcaption span { display: inline-block; padding: 7px 12px; border-radius: 999px; background: rgba(11,10,14,.6); border: 1px solid var(--line); font: 600 10px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--gold-2); }
+@media (hover: hover) and (pointer: fine) { .gal__item button:hover img { transform: scale(1.035); } }
+@media (min-width: 1024px) {
+  .gal { grid-template-columns: 1.35fr 1fr 1fr; grid-template-rows: 300px 300px; gap: 14px; }
+  .gal__item button, .gal__item--main button, .gal__item--c button { aspect-ratio: auto; }
+  .gal__item--main { grid-column: 1; grid-row: 1 / 3; }
+  .gal__item--a { grid-column: 2; grid-row: 1; }
+  .gal__item--b { grid-column: 3; grid-row: 1; }
+  .gal__item--c { grid-column: 2 / 4; grid-row: 2; }
+}
+@media (min-width: 1280px) { .gal { grid-template-rows: 340px 340px; } }
+
+/* ---------- VIP: 8 комнат ---------- */
+.vipx { display: grid; gap: 34px; }
+.vipx__intro { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+.vipx__num { display: flex; align-items: baseline; gap: 14px; }
+.vipx__num b { font: 400 112px/.8 var(--serif); color: var(--gold-2); text-shadow: 0 0 40px rgba(216,185,124,.25); }
+.vipx__num span { font: 600 11px/1.2 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+.vipx__intro .h2, .vipx__intro .lead { margin: 0; }
+.vipx__intro .opts { width: 100%; }
+.vipx__note { margin: 0; font-size: 13px; color: var(--muted); }
+.vipx__media { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+.vipx__ph { margin: 0; border-radius: 3px; overflow: hidden; aspect-ratio: 4 / 5; border: 1px solid var(--line); }
+.vipx__ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.4s var(--ease); }
+.vipx__ph--low { margin-top: 40px; }
+@media (hover: hover) and (pointer: fine) { .vipx__ph:hover img { transform: scale(1.035); } }
+@media (min-width: 1024px) {
+  .vipx { grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: center; }
+  .vipx__num b { font-size: 168px; }
+  .vipx__media { gap: 18px; }
+  .vipx__ph--low { margin-top: 90px; }
+}
